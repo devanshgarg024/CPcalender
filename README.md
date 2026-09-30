@@ -70,7 +70,9 @@ python main.py
 
 ## Automation
 
-The project includes a GitHub Actions workflow (`.github/workflows/daily_sync.yml`) that automates the process of syncing contests to your calendar. The workflow runs every hour, checks for new contests, and adds them to your calendar.
+The project includes a GitHub Actions workflow (`.github/workflows/daily_sync.yml`) that automates the process of syncing contests to your calendar. The workflow runs every hour, checks for new contests, and adds them to the calendar.
+
+A separate workflow (`.github/workflows/keepalive.yml`) commits a small heartbeat file on the first day of each month. This keeps repository activity under GitHub's 60-day inactivity window for scheduled workflows. It requires the repository's Actions settings to allow the workflow's `contents: write` permission.
 
 To use the automation, you need to add the `GCP_SA_KEY` as a secret to your GitHub repository.
 
